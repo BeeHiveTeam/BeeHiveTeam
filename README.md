@@ -13,7 +13,7 @@ Testnet full node since April 2026, on the current release, tracking chain head.
 | Repository | What it is |
 |---|---|
 | [monad-tools](https://github.com/BeeHiveTeam/monad-tools) | `monad-doctor` — a multi-section pre-flight check with JSON output — and `monad-validator-setup`, 25 steps from a fresh server to a running node. Works for both full nodes and validators, on testnet and mainnet |
-| [monad-grafana](https://github.com/BeeHiveTeam/monad-grafana) | Self-hosted Prometheus + Grafana: 4 containers, a 58-panel dashboard, 20 alert rules, and TrieDB metrics `node_exporter` cannot see |
+| [monad-grafana](https://github.com/BeeHiveTeam/monad-grafana) | Self-hosted Prometheus + Grafana: 4 containers, a sectioned dashboard, alert rules forwarded to Telegram by monad-tg-bot, and TrieDB metrics `node_exporter` cannot see |
 | [monad-tech](https://github.com/BeeHiveTeam/monad-tech) · [live](https://monad-tech.com) | Real-time testnet observability: parallel-execution metrics, block execution breakdown, validator comparison, and an incident timeline with six Monad-specific anomaly detectors |
 | [monad-tg-bot](https://github.com/BeeHiveTeam/monad-tg-bot) | Telegram alerts with state-transition filtering, plus a Prometheus bridge that delivers `monad-grafana` alerts without a separate Alertmanager |
 
