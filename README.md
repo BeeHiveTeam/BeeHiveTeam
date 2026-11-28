@@ -8,12 +8,12 @@ Everything below is in production on our own machines before it is published.
 
 ## Monad
 
-Testnet full node since April 2026, on the current release, tracking chain head.
+We have operated a Monad testnet node since April 2026. Our registered testnet validator is [BeeHive #279](https://github.com/monad-developers/validator-info/blob/main/testnet/02ee6af4e7dc0120a41bf76ef9810c98c9b85ebb2fcf50e51b03a6e64c2ee4000e.json).
 
 | Repository | What it is |
 |---|---|
-| [monad-tools](https://github.com/BeeHiveTeam/monad-tools) | `monad-doctor` — a multi-section pre-flight check with JSON output — and `monad-validator-setup`, 25 steps from a fresh server to a running node. Works for both full nodes and validators, on testnet and mainnet |
-| [monad-grafana](https://github.com/BeeHiveTeam/monad-grafana) | Self-hosted Prometheus + Grafana: 4 containers, a sectioned dashboard, alert rules forwarded to Telegram by monad-tg-bot, and TrieDB metrics `node_exporter` cannot see |
+| [monad-tools](https://github.com/BeeHiveTeam/monad-tools) | `monad-doctor` — a multi-section pre-flight check with JSON output — and `monad-validator-setup`, the node installer. Works for both full nodes and validators, on testnet and mainnet |
+| [monad-grafana](https://github.com/BeeHiveTeam/monad-grafana) | Self-hosted Prometheus and Grafana, a node dashboard, alert rules forwarded to Telegram by monad-tg-bot, and TrieDB metrics `node_exporter` cannot see |
 | [monad-tech](https://github.com/BeeHiveTeam/monad-tech) · [live](https://monad-tech.com) | Real-time testnet observability: parallel-execution metrics, block execution breakdown, validator comparison, and an incident timeline with six Monad-specific anomaly detectors |
 | [monad-tg-bot](https://github.com/BeeHiveTeam/monad-tg-bot) | Telegram alerts with state-transition filtering, plus a Prometheus bridge that delivers `monad-grafana` alerts without a separate Alertmanager |
 
@@ -34,7 +34,6 @@ detection compares `jailed_until` against now, because Cosmos never resets it on
   [most-tg-bot](https://github.com/BeeHiveTeam/most-tg-bot) — a Telegram watcher over all seven
   pool repos (claims, freed slots, new PRs, reviews on your own PR); pure-stdlib Python, one file
 - Running the public dashboard at [monad-tech.com](https://monad-tech.com)
-- Preparing a Monad validator bid; the testnet node stays up regardless
 
 ---
 
