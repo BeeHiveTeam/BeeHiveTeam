@@ -1,10 +1,6 @@
 # BeeHive
 
-Independent node operators. We run validators and full nodes, and we publish the tooling we
-built to keep them alive — because the gap between "the node is up" and "the node is healthy"
-is where operators actually lose sleep.
-
-Everything below is in production on our own machines before it is published.
+BeeHive operates validators and full nodes and publishes tools for installing nodes, monitoring consensus and recovering from outages.
 
 ## Monad
 
@@ -12,10 +8,10 @@ We have operated a Monad testnet node since April 2026. Our registered testnet v
 
 | Repository | What it is |
 |---|---|
-| [monad-tools](https://github.com/BeeHiveTeam/monad-tools) | `monad-doctor` — a multi-section pre-flight check with JSON output — and `monad-validator-setup`, the node installer. Works for both full nodes and validators, on testnet and mainnet |
+| [monad-tools](https://github.com/BeeHiveTeam/monad-tools) | Health checks, installation and restore, a full-node watchdog, and MON delegation with transaction simulation. |
 | [monad-grafana](https://github.com/BeeHiveTeam/monad-grafana) | Self-hosted Prometheus and Grafana, a node dashboard, alert rules forwarded to Telegram by monad-tg-bot, and TrieDB metrics `node_exporter` cannot see |
-| [monad-tech](https://github.com/BeeHiveTeam/monad-tech) · [live](https://monad-tech.com) | Real-time testnet observability: parallel-execution metrics, block execution breakdown, validator comparison, and an incident timeline with six Monad-specific anomaly detectors |
-| [monad-tg-bot](https://github.com/BeeHiveTeam/monad-tg-bot) | Telegram alerts with state-transition filtering, plus a Prometheus bridge that delivers `monad-grafana` alerts without a separate Alertmanager |
+| [monad-tech](https://github.com/BeeHiveTeam/monad-tech) · [live](https://monad-tech.com) | Testnet execution metrics and validator comparisons, a mainnet preview using public RPCs, and a MonadInfra validator registry for both networks. |
+| [monad-tg-bot](https://github.com/BeeHiveTeam/monad-tg-bot) | Telegram alerts for node health, stake and validator status. The bot also reports MonadInfra snapshot failures and forwards Prometheus alerts. |
 
 Two design choices run through all of it. **Absence of data is not zero** — a probe that could
 not run reports "unknown", never "fine", and gates fail closed. And **every check has to work in
@@ -27,6 +23,8 @@ the machine its author owns is not a tool.
 [provenance-tg-bot](https://github.com/BeeHiveTeam/provenance-tg-bot) — monitoring for a
 Provenance (Cosmos SDK) mainnet validator: jail, missed blocks, voting power, sync. Jail
 detection compares `jailed_until` against now, because Cosmos never resets it on unjail.
+
+[genesisl1-snapshots](https://github.com/BeeHiveTeam/genesisl1-snapshots) creates, verifies and publishes GenesisL1 native snapshots and restores nodes from a published checkpoint. [genesisl1-tg-bot](https://github.com/BeeHiveTeam/genesisl1-tg-bot) monitors validator signatures, voting power, sync and disk usage.
 
 ## Currently
 
